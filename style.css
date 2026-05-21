@@ -1,0 +1,433 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+/* ==========================================================================
+   1. Core Reset & Global Styles
+   ========================================================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #122620 0%, #1e3c2f 50%, #0d1f1a 100%);
+  background-image: url('images/Bg.png'), linear-gradient(135deg, #122620 0%, #1e3c2f 50%, #0d1f1a 100%);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ==========================================================================
+   2. Authentication Card Styles (Login / Register)
+   ========================================================================== */
+.page-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 440px;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.wrapper {
+  width: 100%;
+  padding: 40px 30px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  background: rgba(52, 109, 89, 0.25);
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  border-radius: 30px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+  color: #fff;
+}
+
+.wrapper h1 {
+  font-size: 32px;
+  text-align: center;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+  color: #ffffff;
+}
+
+.wrapper .subtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+/* Form Layout Components */
+.wrapper form {
+  display: block;
+}
+
+.input-box {
+  position: relative;
+  width: 100%;
+  height: 55px;
+  margin-bottom: 20px;
+}
+
+.input-box input,
+.input-box select {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 40px;
+  font-size: 15px;
+  color: #fff;
+  padding: 0 20px 0 50px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.input-box select {
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.input-box select option {
+  background: #142a21;
+  color: #fff;
+}
+
+.input-box input:focus,
+.input-box select:focus {
+  border-color: #00b3b3;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 10px rgba(0, 179, 179, 0.3);
+}
+
+.input-box input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.input-box i {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.3s ease;
+}
+
+.input-box input:focus ~ i,
+.input-box select:focus ~ i {
+  color: #00b3b3;
+}
+
+/* Custom Textarea styling */
+textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.07);
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  font-size: 15px;
+  color: #fff;
+  padding: 15px 20px;
+  outline: none;
+  transition: all 0.3s ease;
+  resize: none;
+}
+
+textarea:focus {
+  border-color: #00b3b3;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 10px rgba(0, 179, 179, 0.3);
+}
+
+textarea::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Submit Action Button */
+.btn {
+  width: 100%;
+  height: 50px;
+  background: #ffffff;
+  border: none;
+  outline: none;
+  border-radius: 40px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  font-size: 16px;
+  color: #122620;
+  font-weight: 600;
+  margin-top: 10px;
+  transition: all 0.3s ease;
+}
+
+.btn:hover {
+  background: #00b3b3;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 179, 179, 0.4);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Context Links */
+.bottom-link {
+  font-size: 14px;
+  text-align: center;
+  margin-top: 25px;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.bottom-link a {
+  color: #00b3b3;
+  text-decoration: none;
+  font-weight: 600;
+  transition: text-decoration 0.2s ease;
+}
+
+.bottom-link a:hover {
+  text-decoration: underline;
+}
+
+
+/* ==========================================================================
+   3. Dashboard Layout & Structural Systems
+   ========================================================================== */
+.dashboard {
+  width: 100%;
+  min-height: 100vh;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* Navbar Interface */
+.dash-navbar {
+  width: 100%;
+  max-width: 1200px;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dash-logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dash-logo i {
+  color: #00b3b3;
+}
+
+.dash-user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.dash-avatar {
+  width: 38px;
+  height: 38px;
+  background: #00b3b3;
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 15px;
+  box-shadow: 0 0 10px rgba(0, 179, 179, 0.3);
+}
+
+.dash-logout-btn {
+  padding: 8px 18px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.dash-logout-btn:hover {
+  background: #ff6b6b;
+  border-color: #ff6b6b;
+  transform: translateY(-1px);
+}
+
+/* Main Core Content Container */
+.dash-body {
+  width: 100%;
+  max-width: 1200px;
+  padding: 40px 20px;
+  flex-grow: 1;
+}
+
+/* Welcome Card Panel */
+.dash-welcome-card {
+  background: rgba(52, 109, 89, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border-radius: 20px;
+  padding: 30px 35px;
+  margin-bottom: 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.dash-welcome-text h2 {
+  font-size: 26px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.dash-welcome-text p {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+
+.dash-welcome-icon i {
+  font-size: 56px;
+  color: #00b3b3;
+  opacity: 0.7;
+}
+
+
+/* ==========================================================================
+   4. Table Management & Ledger Interface Components
+   ========================================================================== */
+.table-container {
+  overflow-x: auto;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+th {
+  background: rgba(0, 128, 128, 0.35);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 16px;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+td {
+  padding: 16px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover td {
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+}
+
+/* Status Component Badges */
+.badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+  text-align: center;
+}
+
+.badge.pending {
+  background: rgba(255, 193, 7, 0.15);
+  color: #ffc107;
+  border: 1px solid rgba(255, 193, 7, 0.25);
+}
+
+.badge.confirmed, 
+.badge.paid {
+  background: rgba(81, 207, 102, 0.15);
+  color: #51cf66;
+  border: 1px solid rgba(81, 207, 102, 0.25);
+}
+
+.badge.cancelled {
+  background: rgba(255, 107, 107, 0.15);
+  color: #ff6b6b;
+  border: 1px solid rgba(255, 107, 107, 0.25);
+}
+
+/* System Action buttons & controls within grids/tables */
+.action-link {
+  color: #ffffff;
+  text-decoration: none;
+  background: #008080;
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-block;
+  transition: all 0.2s ease;
+}
+
+.action-link:hover {
+  background: #00b3b3;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 179, 179, 0.3);
+}
+
+/* Responsive Structural Breakpoints */
+@media (max-width: 768px) {
+  .dash-welcome-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  .dash-navbar {
+    padding: 15px;
+  }
+  th, td {
+    padding: 12px 10px;
+    font-size: 13px;
+  }
+}
